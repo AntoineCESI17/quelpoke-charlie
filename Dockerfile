@@ -1,4 +1,4 @@
-FROM golang
+FROM golang:1.27-alpine
 WORKDIR /app
 COPY . .
 RUN go build -o app .
