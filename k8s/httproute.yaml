@@ -8,7 +8,7 @@ spec:
     - name: external-http-gateway
       namespace: infra
   hostnames:
-    - "charlie.A_DEFINIR"
+    - "charlie"
   rules:
     - backendRefs:
         - name: quelpoke
