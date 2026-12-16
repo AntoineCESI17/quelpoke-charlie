@@ -8,8 +8,18 @@ spec:
     - name: external-http-gateway
       namespace: infra
   hostnames:
-    - "charlie"
+    - "quelpoke.copy-paste.pro"
   rules:
-    - backendRefs:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /charlie
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplacePrefixMatch
+              replacePrefixMatch: /
+      backendRefs:
         - name: quelpoke
           port: 80
