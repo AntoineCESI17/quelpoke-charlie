@@ -11,16 +11,23 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     env:
-      IMAGE: ${{ vars.ARTIFACT_LOCATION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.ARTIFACT_REPO_ID }}/quelpoke:latest
+      TAG: ${{ github.event.workflow_run.head_sha || github.sha }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
       - uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-      - uses: google-github-actions/setup-gcloud@v2
+      - uses: google-github-actions/get-gke-credentials@v2
+        with:
+          cluster_name: ${{ vars.GKE_CLUSTER }}
+          location: ${{ vars.GKE_LOCATION }}
 
-      - name: Déploiement sur la VM
+      - name: Déploiement Kubernetes
         run: |
-          gcloud compute ssh ${{ secrets.GCP_VM_USER }}@${{ secrets.GCP_VM_NAME }} \
-            --zone ${{ secrets.GCP_VM_ZONE }} --project ${{ vars.GCP_PROJECT_ID }} --quiet \
-            --command "docker pull $IMAGE && (docker rm -f quelpoke || true) && docker run -d --name quelpoke --restart unless-stopped -p 80:8080 $IMAGE"
+          sed -i "s/IMAGE_TAG/$TAG/" k8s/deployment.yaml
+          kubectl apply -f k8s/
+          kubectl -n charlie rollout status deployment/quelpoke --timeout=120s
