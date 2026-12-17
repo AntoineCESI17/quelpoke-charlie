@@ -1,0 +1,16 @@
+replicas: 2
+
+image:
+  repository: europe-west1-docker.pkg.dev/cs-poc-hpzdycpiqjyvinhrczvlwcn/quelpoke-charlie/quelpoke
+  tag: latest
+
+service:
+  port: 80
+  targetPort: 8080
+
+route:
+  host: quelpoke.copy-paste.pro
+  path: /charlie
+  gateway:
+    name: external-http-gateway
+    namespace: infra
