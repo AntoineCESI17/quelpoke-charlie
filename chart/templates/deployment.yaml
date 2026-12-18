@@ -22,3 +22,16 @@ spec:
           env:
             - name: VERSION
               value: {{ .Values.image.tag | trunc 7 | quote }}
+                    readinessProbe:
+            httpGet:
+              path: /
+              port: {{ .Values.service.targetPort }}
+            periodSeconds: 5
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /
+              port: {{ .Values.service.targetPort }}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3    
