@@ -2,7 +2,7 @@ replicas: 2
 
 image:
   repository: europe-west1-docker.pkg.dev/cs-poc-hpzdycpiqjyvinhrczvlwcn/quelpoke-charlie/quelpoke
-  tag: latest
+  tag: ""
 
 service:
   port: 80
