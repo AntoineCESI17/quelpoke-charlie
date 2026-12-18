@@ -14,6 +14,6 @@ spec:
     spec:
       containers:
         - name: quelpoke
-          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          image: "{{ .Values.image.repository }}:{{ required "image.tag est obligatoire" .Values.image.tag }}"
           ports:
             - containerPort: {{ .Values.service.targetPort }}
