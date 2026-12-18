@@ -17,3 +17,8 @@ spec:
           image: "{{ .Values.image.repository }}:{{ required "image.tag est obligatoire" .Values.image.tag }}"
           ports:
             - containerPort: {{ .Values.service.targetPort }}
+          ports:
+            - containerPort: {{ .Values.service.targetPort }}
+          env:
+            - name: VERSION
+              value: {{ .Values.image.tag | trunc 7 | quote }}
