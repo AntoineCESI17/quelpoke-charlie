@@ -26,8 +26,6 @@ jobs:
           cluster_name: ${{ vars.GKE_CLUSTER }}
           location: ${{ vars.GKE_LOCATION }}
 
-      - name: Déploiement Kubernetes
+      - name: Déploiement Helm
         run: |
-          sed -i "s/IMAGE_TAG/$TAG/" k8s/deployment.yaml
-          kubectl apply -f k8s/
-          kubectl -n charlie rollout status deployment/quelpoke --timeout=120s
+          helm upgrade --install quelpoke ./chart -n charlie --set image.tag=$TAG --wait --timeout 3m
