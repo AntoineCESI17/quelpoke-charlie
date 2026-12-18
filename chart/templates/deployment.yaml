@@ -17,12 +17,10 @@ spec:
           image: "{{ .Values.image.repository }}:{{ required "image.tag est obligatoire" .Values.image.tag }}"
           ports:
             - containerPort: {{ .Values.service.targetPort }}
-          ports:
-            - containerPort: {{ .Values.service.targetPort }}
           env:
             - name: VERSION
               value: {{ .Values.image.tag | trunc 7 | quote }}
-                    readinessProbe:
+          readinessProbe:
             httpGet:
               path: /
               port: {{ .Values.service.targetPort }}
@@ -34,4 +32,4 @@ spec:
               port: {{ .Values.service.targetPort }}
             initialDelaySeconds: 10
             periodSeconds: 10
-            failureThreshold: 3    
+            failureThreshold: 3
